@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Statistiques Équipes</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-4xl mx-auto">
+        <nav class="mb-6 flex gap-4 bg-white p-4 rounded shadow">
+            <a href="/clubs" class="text-gray-600 hover:text-blue-600">Clubs</a>
+            <a href="/footballeurs" class="text-gray-600 hover:text-blue-600">Footballeurs</a>
+            <a href="/stats" class="text-blue-600 font-bold underline">Statistiques</a>
+        </nav>
+
+        <h1 class="text-3xl font-bold mb-6 text-gray-800">Statistiques de l'Application</h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded shadow">
+                <h3 class="text-lg font-semibold text-blue-800">Équipe avec le PLUS de joueurs 🚀</h3>
+                <p class="text-2xl font-bold mt-2 text-gray-700">
+                    <%= clubPlus ? clubPlus.Nom_club : "Aucune donnée" %> 
+                    <span class="text-sm font-normal text-gray-500">(<%= clubPlus ? clubPlus.total_joueurs : 0 %> joueurs)</span>
+                </p>
+            </div>
+
+            <div class="bg-orange-50 border-l-4 border-orange-500 p-6 rounded shadow">
+                <h3 class="text-lg font-semibold text-orange-800">Équipe avec le MOINS de joueurs 📉</h3>
+                <p class="text-2xl font-bold mt-2 text-gray-700">
+                    <%= clubMoins ? clubMoins.Nom_club : "Aucune donnée" %> 
+                    <span class="text-sm font-normal text-gray-500">(<%= clubMoins ? clubMoins.total_joueurs : 0 %> joueurs)</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="bg-white rounded shadow p-6">
+            <h2 class="text-xl font-bold mb-4 text-gray-700">Nombre de joueurs par Club</h2>
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-gray-200 text-gray-700">
+                        <th class="p-3 border">Nom du Club</th>
+                        <th class="p-3 border text-center">Total Joueurs</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% stats.forEach(row => { %>
+                        <tr class="border-b hover:bg-gray-50 text-gray-700">
+                            <td class="p-3 border font-medium"><%= row.Nom_club %></td>
+                            <td class="p-3 border text-center font-bold text-blue-600"><%= row.total_joueurs %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

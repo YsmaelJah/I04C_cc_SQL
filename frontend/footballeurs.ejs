@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des Footballeurs</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-4xl mx-auto">
+        <nav class="mb-6 flex gap-4 bg-white p-4 rounded shadow">
+            <a href="/clubs" class="text-gray-600 hover:text-blue-600">Clubs</a>
+            <a href="/footballeurs" class="text-blue-600 font-bold underline">Footballeurs</a>
+            <a href="/stats" class="text-gray-600 hover:text-blue-600">Statistiques</a>
+        </nav>
+
+        <h1 class="text-3xl font-bold mb-6 text-gray-800">Gestion des Footballeurs</h1>
+
+        <form action="/footballeurs" method="GET" class="mb-6 flex gap-2">
+            <input type="text" name="search" value="<%= search %>" placeholder="Rechercher par nom ou prénom..." class="border p-2 rounded w-full bg-white text-gray-700">
+            <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">Rechercher</button>
+        </form>
+
+        <div class="bg-white p-6 rounded shadow mb-6">
+            <h2 class="text-xl font-semibold mb-4 text-gray-700">Ajouter un Footballeur</h2>
+            <form action="/footballeurs/add" method="POST" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <input type="text" name="Prenom" placeholder="Prénom" required class="border p-2 rounded bg-white text-gray-700">
+                <input type="text" name="Nom" placeholder="Nom" required class="border p-2 rounded bg-white text-gray-700">
+                <select name="Id_club" required class="border p-2 rounded bg-white text-gray-700">
+                    <option value="">Sélectionner un club</option>
+                    <% clubs.forEach(club => { %>
+                        <option value="<%= club.Id %>"><%= club.Nom_club %></option>
+                    <% }) %>
+                </select>
+                <button type="submit" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">Ajouter</button>
+            </form>
+        </div>
+
+        <div class="bg-white rounded shadow overflow-hidden">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-gray-200 text-gray-700">
+                        <th class="p-3 border">Prénom</th>
+                        <th class="p-3 border">Nom</th>
+                        <th class="p-3 border">Club Associé</th>
+                        <th class="p-3 border text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if(footballeurs.length === 0) { %>
+                        <tr><td colspan="4" class="p-3 text-center text-gray-500">Aucun joueur trouvé.</td></tr>
+                    <% } %>
+                    <% footballeurs.forEach(joueur => { %>
+                        <tr class="border-b hover:bg-gray-50 text-gray-700">
+                            <form action="/footballeurs/update/<%= joueur.Id %>" method="POST">
+                                <td class="p-3 border">
+                                    <input type="text" name="Prenom" value="<%= joueur.Prenom %>" class="border p-1 rounded w-full bg-transparent">
+                                </td>
+                                <td class="p-3 border">
+                                    <input type="text" name="Nom" value="<%= joueur.Nom %>" class="border p-1 rounded w-full bg-transparent">
+                                </td>
+                                <td class="p-3 border">
+                                    <select name="Id_club" class="border p-1 rounded w-full bg-transparent">
+                                        <% clubs.forEach(club => { %>
+                                            <option value="<%= club.Id %>" <%= club.Id === joueur.Id_club ? 'selected' : '' %> ><%= club.Nom_club %></option>
+                                        <% }) %>
+                                    </select>
+                                </td>
+                                <td class="p-3 border text-center flex gap-2 justify-center">
+                                    <button type="submit" class="bg-yellow-500 text-white px-2 py-1 rounded text-xs">Modifier</button>
+                                    <a href="/footballeurs/delete/<%= joueur.Id %>" onclick="return confirm('Supprimer ce joueur ?')" class="bg-red-500 text-white px-2 py-1 rounded text-xs hover:bg-red-600">Supprimer</a>
+                                </td>
+                            </form>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
